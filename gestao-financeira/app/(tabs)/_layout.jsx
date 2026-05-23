@@ -1,9 +1,26 @@
+import { useContext } from "react";
 import { Tabs } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { colors } from "../../constants/colors";
+import { AuthContext } from "../../contexts/AuthContext";
 
 export default function TabsLayout() {
+  const { user, logout } = useContext(AuthContext);
+
+  const handleLogout = () => {
+    Alert.alert("Logout", `Deseja sair, ${user?.name}?`, [
+      { text: "Cancelar", style: "cancel" },
+      {
+        text: "Sair",
+        style: "destructive",
+        onPress: async () => {
+          await logout();
+        },
+      },
+    ]);
+  };
+
   return (
     <Tabs
       screenOptions={{
@@ -11,6 +28,15 @@ export default function TabsLayout() {
         headerStyle: { backgroundColor: colors.primary },
         headerTintColor: colors.primaryContrast,
         headerTitleAlign: "center",
+        headerRight: () => (
+          <TouchableOpacity
+            onPress={handleLogout}
+            style={styles.logoutButton}
+            activeOpacity={0.7}
+          >
+            <MaterialIcons name="logout" size={24} color={colors.primaryContrast} />
+          </TouchableOpacity>
+        ),
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.inactive,
         tabBarStyle: {
@@ -79,5 +105,9 @@ const styles = StyleSheet.create({
     width: 64,
     borderRadius: 32,
     backgroundColor: colors.primary,
+  },
+  logoutButton: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
   },
 });

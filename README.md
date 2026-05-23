@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # 💻 Aula 09: Conclusão e Próximos Passos no React Native
 
 Parabéns! 🎉 Você chegou ao final do projeto e concluiu o desenvolvimento do aplicativo **Money**. Nós saímos do zero, entendemos os fundamentos do React Native com Expo, criamos interfaces responsivas, gerenciamos estados globais e até geramos um aplicativo instalável. 
@@ -44,6 +45,8 @@ Até a próxima oportunidade e bons códigos! 👨‍💻👩‍💻
 * **Roadmap de Estudos React Native:** [https://roadmap.sh/react-native](https://roadmap.sh/react-native)
 * **Tutorial de App com Câmera/Galeria (Expo):** [https://docs.expo.dev/tutorial/introduction/](https://docs.expo.dev/tutorial/introduction/)
 =======
+=======
+>>>>>>> 2dd973158bcd91b998cc38921bd56b270aa405df
 # 📱 Programação para Dispositivos Móveis (React Native)
 Repositório base destinado às aulas teóricas e às atividades práticas da disciplina. Ao longo do semestre, utilizaremos este ambiente para construir, passo a passo, um **Aplicativo de Lista de Tarefas (To-Do List)**.
 
@@ -108,4 +111,7 @@ Envie o link do seu Pull Request pela plataforma de ensino. A avaliação usará
 - **Request Changes (Solicitação de Ajustes):** Há bugs ou melhorias necessárias. Corrija localmente, faça um novo commit e push na mesma branch, e avise no PR para nova revisão.
 
 
+<<<<<<< HEAD
 >>>>>>> 24bb6bdf9385db428546de4ad07d06aa0b0f2cba
+=======
+>>>>>>> 2dd973158bcd91b998cc38921bd56b270aa405df

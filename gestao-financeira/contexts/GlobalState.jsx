@@ -73,6 +73,21 @@ export default function GlobalState({ children }) {
   }, []);
 
   /**
+   * Atualiza uma transação no servidor e no estado local.
+   *
+   * @param {string} id - id (cuid) da transação.
+   * @param {{description?: string, value?: number, date?: Date|string, categoryId?: string}} data
+   * @returns {Promise<object>} Transação atualizada.
+   */
+  const updateTransaction = useCallback(async (id, data) => {
+    const updated = await api.updateTransaction(id, data);
+    setTransactions((prev) =>
+      prev.map((t) => (t.id === id ? updated : t))
+    );
+    return updated;
+  }, []);
+
+  /**
    * Cria uma nova categoria no servidor e adiciona-a ao estado local.
    *
    * @param {{name: string, displayName: string, icon: string, background: string, isIncome?: boolean}} data
@@ -108,6 +123,7 @@ export default function GlobalState({ children }) {
         refresh,
         addTransaction,
         removeTransaction,
+        updateTransaction,
         addCategory,
         removeCategory,
       }}
